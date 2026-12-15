@@ -205,7 +205,7 @@ function Services() {
         { name: "Acrylics Full Set", price: 46, description: "Full acrylic application (Refill $36)" },
         { name: "Solar Pink & White Full Set", price: 58, description: "Two-tone pink and white (Refill $50)" },
         { name: "White Tip Full Set", price: 48, description: "Classic white tips (Refill $38)" },
-        { name: "Builder Del", price: 80, description: "Builder nail enhancement" },
+        { name: "Builder Gel", price: 80, description: "Builder nail enhancement" },
         { name: "Polish Change Nails", price: 14, description: "Quick nail color refresh" },
         { name: "Polish Change Toes", price: 16, description: "Quick toe color refresh" },
         { name: "French Polish Change Nails", price: 20, description: "French polish finish for nails" },
