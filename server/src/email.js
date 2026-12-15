@@ -68,7 +68,7 @@ async function sendGiftCardReceiptEmail({ card, transaction }) {
         <div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#333">
           <h1 style="color:#c7668b;margin-bottom:4px">Nail Times</h1>
           <h2 style="margin-top:0">Gift Card ${isTransactionReceipt ? "Transaction " : ""}Receipt</h2>
-          <p>Hi ${escapeHtml(card.customer_name)},</p>
+          <p>${card.customer_name ? `Hi ${escapeHtml(card.customer_name)},` : "Hello,"}</p>
           <p>${isTransactionReceipt ? "A transaction was completed on your gift card." : "Thank you for your gift card purchase. Please keep this receipt and gift card code."}</p>
           <table style="width:100%;border-collapse:collapse">
             <tbody>

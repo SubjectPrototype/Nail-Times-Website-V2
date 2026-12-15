@@ -377,7 +377,7 @@ export default function AdminGiftCards({ workerMode = false }) {
       </style></head><body><div class="receipt">
         <p class="brand">Nail Times</p><p class="subtitle">${receiptTitle}</p>
         <p class="receipt-number">${escapeReceiptHtml(receiptNumber)}</p>
-        <div class="row"><span class="label">Customer</span><span>${escapeReceiptHtml(receiptCard.customer_name)}</span></div>
+        ${receiptCard.customer_name ? `<div class="row"><span class="label">Customer</span><span>${escapeReceiptHtml(receiptCard.customer_name)}</span></div>` : ""}
         <div class="row"><span class="label">Gift Card Code</span><span class="code">${escapeReceiptHtml(receiptCard.code)}</span></div>
         ${receiptDetails}
         <p class="thanks">Present the gift card code when redeeming at Nail Times.</p>
@@ -429,7 +429,7 @@ export default function AdminGiftCards({ workerMode = false }) {
         <form onSubmit={handleCreate} className="mt-4 rounded-lg bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold">Create Gift Card</h2>
           <div className="mt-4 grid gap-3 md:grid-cols-3">
-            <label className="text-sm font-medium">Customer name *<input className={`${inputClass} mt-1`} required value={createForm.customer_name} onChange={(event) => setCreateForm({ ...createForm, customer_name: event.target.value })} /></label>
+            <label className="text-sm font-medium">Customer name (optional)<input className={`${inputClass} mt-1`} value={createForm.customer_name} onChange={(event) => setCreateForm({ ...createForm, customer_name: event.target.value })} /></label>
             <label className="text-sm font-medium">Card code *<input className={`${inputClass} mt-1 uppercase`} required placeholder="Swipe a blank card to enter its ID" value={createForm.code} onChange={(event) => setCreateForm({ ...createForm, code: normalizeScannedCardCode(event.target.value) })} onKeyDown={(event) => { if (event.key === "Enter") event.preventDefault(); }} /></label>
             <label className="text-sm font-medium">Initial balance<input className={`${inputClass} mt-1`} type="number" min="0" step="0.01" placeholder="0.00" value={createForm.initial_balance} onChange={(event) => setCreateForm({ ...createForm, initial_balance: event.target.value })} /></label>
             <label className="text-sm font-medium">Email<input className={`${inputClass} mt-1`} type="email" value={createForm.customer_email} onChange={(event) => setCreateForm({ ...createForm, customer_email: event.target.value })} /></label>
@@ -523,7 +523,7 @@ export default function AdminGiftCards({ workerMode = false }) {
                         className={`cursor-pointer transition focus:outline-none ${cardStatus === "expired" ? "bg-red-50/80 hover:bg-red-100 focus:bg-red-100" : "hover:bg-[#fff4f8] focus:bg-[#fff4f8]"}`}
                       >
                         <td className={`whitespace-nowrap px-4 py-4 font-mono font-semibold tracking-wide ${cardStatus === "expired" ? "text-red-800 line-through decoration-red-500" : "text-[#333]"}`}>{card.code}</td>
-                        <td className="px-4 py-4 font-medium text-[#333]">{card.customer_name}</td>
+                        <td className="px-4 py-4 font-medium text-[#333]">{card.customer_name || "—"}</td>
                         <td className="px-4 py-4 text-[#666]"><p>{card.customer_email || "—"}</p>{card.customer_phone && <p>{card.customer_phone}</p>}</td>
                         <td className="whitespace-nowrap px-4 py-4 text-right font-semibold text-[#333]">{formatMoney(card.balance_cents)}</td>
                         <td className="px-4 py-4"><span className={`rounded-full px-2.5 py-1 text-xs font-bold uppercase tracking-wide ${cardStatus === "active" ? "bg-green-50 text-green-700" : cardStatus === "expired" ? "border border-red-300 bg-red-600 text-white" : "bg-gray-100 text-gray-600"}`}>{cardStatus}</span></td>
@@ -599,7 +599,7 @@ export default function AdminGiftCards({ workerMode = false }) {
                 </div>
                 {!workerMode && isEditing ? (
                   <form onSubmit={handleEdit} className="mt-3 grid gap-3 md:grid-cols-2">
-                    <label className="text-sm font-medium">Customer name *<input className={`${inputClass} mt-1`} required value={editForm.customer_name} onChange={(event) => setEditForm({ ...editForm, customer_name: event.target.value })} /></label>
+                    <label className="text-sm font-medium">Customer name (optional)<input className={`${inputClass} mt-1`} value={editForm.customer_name} onChange={(event) => setEditForm({ ...editForm, customer_name: event.target.value })} /></label>
                     <label className="text-sm font-medium">Card code *<input className={`${inputClass} mt-1 uppercase`} required value={editForm.code} onChange={(event) => setEditForm({ ...editForm, code: normalizeScannedCardCode(event.target.value) })} /></label>
                     <label className="text-sm font-medium">Email<input className={`${inputClass} mt-1`} type="email" value={editForm.customer_email} onChange={(event) => setEditForm({ ...editForm, customer_email: event.target.value })} /></label>
                     <label className="text-sm font-medium">Phone<input className={`${inputClass} mt-1`} value={editForm.customer_phone} onChange={(event) => setEditForm({ ...editForm, customer_phone: event.target.value })} /></label>
@@ -608,7 +608,7 @@ export default function AdminGiftCards({ workerMode = false }) {
                     <div className="flex gap-2 md:col-span-2"><button disabled={isSaving} className="rounded-md bg-[#c7668b] px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">Save Changes</button></div>
                   </form>
                 ) : (
-                  <div className="mt-3 grid gap-3 rounded-md bg-[#fafafa] p-4 text-sm sm:grid-cols-2"><div><p className="text-xs uppercase text-[#888]">Customer</p><p className="font-medium">{selectedCard.customer_name}</p></div><div><p className="text-xs uppercase text-[#888]">Status</p><p className={`font-medium capitalize ${selectedStatus === "expired" ? "text-red-700" : ""}`}>{selectedStatus}</p></div><div><p className="text-xs uppercase text-[#888]">Email</p><p>{selectedCard.customer_email || "—"}</p></div><div><p className="text-xs uppercase text-[#888]">Phone</p><p>{selectedCard.customer_phone || "—"}</p></div>{selectedCard.notes && <div className="sm:col-span-2"><p className="text-xs uppercase text-[#888]">Notes</p><p className="whitespace-pre-line">{selectedCard.notes}</p></div>}</div>
+                  <div className="mt-3 grid gap-3 rounded-md bg-[#fafafa] p-4 text-sm sm:grid-cols-2"><div><p className="text-xs uppercase text-[#888]">Customer</p><p className="font-medium">{selectedCard.customer_name || "—"}</p></div><div><p className="text-xs uppercase text-[#888]">Status</p><p className={`font-medium capitalize ${selectedStatus === "expired" ? "text-red-700" : ""}`}>{selectedStatus}</p></div><div><p className="text-xs uppercase text-[#888]">Email</p><p>{selectedCard.customer_email || "—"}</p></div><div><p className="text-xs uppercase text-[#888]">Phone</p><p>{selectedCard.customer_phone || "—"}</p></div>{selectedCard.notes && <div className="sm:col-span-2"><p className="text-xs uppercase text-[#888]">Notes</p><p className="whitespace-pre-line">{selectedCard.notes}</p></div>}</div>
                 )}
               </section>
 
@@ -659,7 +659,7 @@ export default function AdminGiftCards({ workerMode = false }) {
                   <p className="mt-2 text-sm text-[#777]">{visibleReceiptNumber}</p>
                 </div>
                 <div className="divide-y divide-[#eee] text-sm">
-                  <div className="flex justify-between gap-4 py-3"><span className="font-semibold text-[#555]">Customer</span><span className="text-right">{receiptCard.customer_name}</span></div>
+                  {receiptCard.customer_name && <div className="flex justify-between gap-4 py-3"><span className="font-semibold text-[#555]">Customer</span><span className="text-right">{receiptCard.customer_name}</span></div>}
                   <div className="flex items-center justify-between gap-4 py-3"><span className="font-semibold text-[#555]">Gift Card Code</span><span className="font-mono text-lg font-semibold tracking-wider">{receiptCard.code}</span></div>
                   {receiptTransaction ? (
                     <>

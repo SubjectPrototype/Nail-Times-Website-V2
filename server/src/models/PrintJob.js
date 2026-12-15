@@ -7,7 +7,7 @@ const printJobSchema = new mongoose.Schema(
     payload: {
       receipt_kind: { type: String, enum: ["issuance", "transaction"], default: "issuance" },
       receipt_number: { type: String, required: true },
-      customer_name: { type: String, required: true },
+      customer_name: { type: String },
       code: { type: String, required: true },
       issued_amount_cents: { type: Number, required: true, min: 0 },
       created_at: { type: Date, required: true },

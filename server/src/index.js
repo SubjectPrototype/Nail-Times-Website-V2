@@ -1219,7 +1219,7 @@ function amountToCents(value) {
 
 const giftCardFieldsSchema = z.object({
   code: z.string().trim().min(4).max(40),
-  customer_name: z.string().trim().min(1).max(120),
+  customer_name: z.string().trim().max(120).optional(),
   customer_email: z.string().trim().email().max(200).or(z.literal("")).optional(),
   customer_phone: z.string().trim().max(40).optional(),
   notes: z.string().trim().max(1000).optional(),

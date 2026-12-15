@@ -22,7 +22,7 @@ const giftCardTransactionSchema = new mongoose.Schema(
 const giftCardSchema = new mongoose.Schema(
   {
     code: { type: String, required: true, unique: true, trim: true, uppercase: true, index: true },
-    customer_name: { type: String, required: true, trim: true, maxlength: 120 },
+    customer_name: { type: String, trim: true, maxlength: 120 },
     customer_email: { type: String, trim: true, lowercase: true, maxlength: 200 },
     customer_phone: { type: String, trim: true, maxlength: 40 },
     notes: { type: String, trim: true, maxlength: 1000 },

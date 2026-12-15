@@ -131,7 +131,7 @@ function buildGiftCardReceipt(payload) {
 
   const rows = isTransactionReceipt
     ? [
-        ...labeledLines("Customer", payload.customer_name),
+        ...(payload.customer_name ? labeledLines("Customer", payload.customer_name) : []),
         ...labeledLines("Gift Card", payload.code),
         ...labeledLines("Transaction", payload.transaction_type === "debit" ? "Redeemed" : "Added"),
         ...labeledLines("Amount", formatMoney(payload.transaction_amount_cents)),
@@ -141,7 +141,7 @@ function buildGiftCardReceipt(payload) {
         ...labeledLines("Note", payload.transaction_note || "N/A"),
       ]
     : [
-        ...labeledLines("Customer", payload.customer_name),
+        ...(payload.customer_name ? labeledLines("Customer", payload.customer_name) : []),
         ...labeledLines("Gift Card", payload.code),
         ...labeledLines("Amount", formatMoney(payload.issued_amount_cents)),
         ...labeledLines("Issued", formatDate(payload.created_at)),
